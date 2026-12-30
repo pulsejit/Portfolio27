@@ -1,0 +1,233 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #050608;
+  --bg-obsidian: #0a0c10;
+  --bg-midnight: #081226;
+  --bg-surface: #10131a;
+  --accent-cobalt: #7aa7ff;
+  --accent-cobalt-bright: #9bbdff;
+  --accent-cobalt-contrast: #050608;
+  --accent-cobalt-dim: rgba(122, 167, 255, 0.14);
+  --text-primary: #f4f6fb;
+  --text-secondary: #98a2b3;
+  --text-muted: #5d6678;
+  --border-hairline: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --border-cobalt: rgba(122, 167, 255, 0.35);
+  --grid-line: rgba(122, 167, 255, 0.06);
+  --pill-bg: rgba(255, 255, 255, 0.04);
+  --nav-glass: rgba(10, 12, 16, 0.82);
+  --canvas-bar: rgba(5, 6, 8, 0.78);
+  --glow-cobalt: rgba(122, 167, 255, 0.16);
+
+  /* Recordly-inspired Glass Surface tokens (Dark Mode) */
+  --glass-card-top: rgba(122, 167, 255, 0.09);
+  --glass-card-bottom: rgba(10, 12, 16, 0.94);
+  --glass-card-highlight: rgba(255, 255, 255, 0.08);
+  --glass-card-rim: rgba(255, 255, 255, 0.16);
+  --glass-card-edge: rgba(122, 167, 255, 0.12);
+  --glass-card-depth: rgba(0, 0, 0, 0.45);
+  --glass-card-drop: 0 14px 32px -18px rgba(0, 0, 0, 0.75);
+
+  --glass-btn-top: rgba(122, 167, 255, 0.82);
+  --glass-btn-bottom: rgba(79, 134, 255, 0.96);
+  --glass-btn-highlight: rgba(255, 255, 255, 0.32);
+  --glass-btn-rim: rgba(255, 255, 255, 0.55);
+  --glass-btn-edge: rgba(255, 255, 255, 0.25);
+  --glass-btn-drop: 0 4px 14px rgba(122, 167, 255, 0.22);
+  --glass-btn-drop-hover: 0 10px 24px -6px rgba(122, 167, 255, 0.48);
+}
+
+html.light {
+  --bg-void: #ffffff;
+  --bg-obsidian: #f5f7fb;
+  --bg-midnight: #eaf0ff;
+  --bg-surface: #eef2f8;
+  --accent-cobalt: #2563eb;
+  --accent-cobalt-bright: #1d4ed8;
+  --accent-cobalt-contrast: #ffffff;
+  --accent-cobalt-dim: rgba(37, 99, 235, 0.1);
+  --text-primary: #090b10;
+  --text-secondary: #475467;
+  --text-muted: #667085;
+  --border-hairline: rgba(9, 11, 16, 0.11);
+  --border-strong: rgba(9, 11, 16, 0.2);
+  --border-cobalt: rgba(37, 99, 235, 0.35);
+  --grid-line: rgba(37, 99, 235, 0.07);
+  --pill-bg: rgba(9, 11, 16, 0.04);
+  --nav-glass: rgba(255, 255, 255, 0.82);
+  --canvas-bar: rgba(255, 255, 255, 0.85);
+  --glow-cobalt: rgba(37, 99, 235, 0.12);
+
+  /* Recordly-inspired Glass Surface tokens (Light Mode) */
+  --glass-card-top: #edf4ff;
+  --glass-card-bottom: rgba(255, 255, 255, 0.96);
+  --glass-card-highlight: rgba(255, 255, 255, 0.82);
+  --glass-card-rim: rgba(255, 255, 255, 0.95);
+  --glass-card-edge: rgba(255, 255, 255, 0.72);
+  --glass-card-depth: rgba(117, 136, 171, 0.16);
+  --glass-card-drop: 0 12px 26px -18px rgba(33, 56, 89, 0.26);
+
+  --glass-btn-top: rgba(37, 99, 235, 0.72);
+  --glass-btn-bottom: rgba(29, 78, 216, 0.92);
+  --glass-btn-highlight: rgba(255, 255, 255, 0.22);
+  --glass-btn-rim: rgba(255, 255, 255, 0.55);
+  --glass-btn-edge: rgba(255, 255, 255, 0.28);
+  --glass-btn-drop: 0 3px 10px rgba(33, 56, 89, 0.18);
+  --glass-btn-drop-hover: 0 10px 22px -8px rgba(37, 99, 235, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--bg-void);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--accent-cobalt);
+  color: var(--accent-cobalt-contrast);
+}
+
+/* Architectural 1px hairline utilities */
+.hairline-b {
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.hairline-t {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.hairline-r {
+  border-right: 1px solid var(--border-hairline);
+}
+
+.hairline-l {
+  border-left: 1px solid var(--border-hairline);
+}
+
+.hairline-all {
+  border: 1px solid var(--border-hairline);
+}
+
+.divide-hairline-y > :not(:first-child) {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.divide-hairline-x > :not(:first-child) {
+  border-top: 1px solid var(--border-hairline);
+}
+
+@media (min-width: 768px) {
+  .divide-hairline-x > :not(:first-child) {
+    border-top: 0;
+    border-left: 1px solid var(--border-hairline);
+  }
+}
+
+/* Subtle architectural grid background for blueprint canvas */
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Recordly-inspired Specular Glass Card (no backdrop-filter for 60fps scroll) */
+.glass-card {
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse at 24% -20%, var(--glass-card-highlight), transparent 64%),
+    linear-gradient(155deg, var(--glass-card-top) 12%, var(--glass-card-bottom) 82%);
+  box-shadow:
+    inset 0 1px 2px var(--glass-card-rim),
+    inset 0 0 12px var(--glass-card-edge),
+    inset 0 -2px 5px var(--glass-card-depth),
+    var(--glass-card-drop);
+}
+
+/* Recordly-inspired Glass Button (backdrop-blur + inset rim + -2px lift) */
+.glass-btn {
+  background-color: var(--accent-cobalt);
+  background-image:
+    radial-gradient(ellipse at 24% -20%, var(--glass-btn-highlight), transparent 64%),
+    linear-gradient(155deg, var(--glass-btn-top) 12%, var(--glass-btn-bottom) 82%);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 2px var(--glass-btn-rim),
+    inset 0 0 4px var(--glass-btn-edge),
+    inset 0 -2px 5px rgba(117, 136, 171, 0.2),
+    var(--glass-btn-drop);
+  transition:
+    transform 0.25s ease,
+    translate 0.25s cubic-bezier(0, 0, 0.2, 1),
+    background-color 0.2s cubic-bezier(0, 0, 0.2, 1),
+    box-shadow 0.25s cubic-bezier(0, 0, 0.2, 1);
+}
+
+/* Specular Blue Glass Surface for highlighted blocks, badges & footer */
+.glass-blue-surface {
+  background-color: var(--accent-cobalt);
+  background-image:
+    radial-gradient(ellipse at 20% -15%, var(--glass-btn-highlight), transparent 62%),
+    linear-gradient(155deg, var(--glass-btn-top) 10%, var(--glass-btn-bottom) 85%);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    inset 0 1px 2px var(--glass-btn-rim),
+    inset 0 0 12px var(--glass-btn-edge),
+    inset 0 -2px 6px rgba(23, 54, 108, 0.22);
+}
+
+/* Translucent Blue Glass Tint for subtle highlighted panels & badges */
+.glass-blue-tint {
+  background-color: var(--accent-cobalt-dim);
+  background-image:
+    radial-gradient(ellipse at 24% -20%, var(--glass-card-highlight), transparent 64%),
+    linear-gradient(155deg, rgba(122, 167, 255, 0.16) 12%, rgba(37, 99, 235, 0.06) 85%);
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 1px var(--glass-btn-edge),
+    inset 0 0 10px rgba(122, 167, 255, 0.08);
+}
+
+.glass-btn:hover {
+  translate: 0 -2px;
+  box-shadow:
+    inset 0 1px 2px var(--glass-btn-rim),
+    inset 0 0 4px var(--glass-btn-edge),
+    inset 0 -2px 5px rgba(117, 136, 171, 0.2),
+    var(--glass-btn-drop-hover);
+}
+
+.glass-btn:active {
+  translate: none;
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
